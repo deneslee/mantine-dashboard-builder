@@ -136,14 +136,14 @@ A mounted page can add a context-bar tab with live content (`ContextBarPanel`); 
 
 **What a widget declares**
 
-| Field                                | Today                                                                | Target                                                                                         |
-| ------------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Type, name, sizes, time-awareness    | Yes                                                                  | Kept; part of the metadata                                                                     |
-| Options schema                       | Yes                                                                  | Kept                                                                                           |
-| Component (lazy) and skeleton        | Yes, loading retried on failure                                      | Kept; loading is retried on failure                                                            |
-| Options editor                       | Declared (optional lazy slot); options are edited as JSON until D6.1 | New, lazy. Generated from the options schema by field type; a widget can supply its own (D6.1) |
-| Accepted query types                 | Declared (`queryTypes`)                                              | New; the editor offers only matching datasources                                               |
-| Metadata usable without loading code | Declared (`WidgetMeta`, `listWidgetMeta`)                            | Separated: name, description, icon, sizes                                                      |
+| Field                                | Today                                                                                 | Target                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Type, name, sizes, time-awareness    | Yes                                                                                   | Kept; part of the metadata                                                                       |
+| Options schema                       | Yes                                                                                   | Kept                                                                                             |
+| Component (lazy) and skeleton        | Yes, loading retried on failure                                                       | Kept; loading is retried on failure                                                              |
+| Options editor                       | Declared (optional lazy slot); options are edited in a form generated from the schema | Generated from the options schema (`SchemaForm`); a widget can supply its own lazy editor (D6.1) |
+| Accepted query types                 | Declared (`queryTypes`)                                                               | New; the editor offers only matching datasources                                                 |
+| Metadata usable without loading code | Declared (`WidgetMeta`, `listWidgetMeta`)                                             | Separated: name, description, icon, sizes                                                        |
 
 **Rules**
 

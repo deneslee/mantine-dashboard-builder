@@ -11,7 +11,10 @@ export const columnOptions = z.object({
 
 /** Per-field overrides, keyed by field name. */
 export const tableOptions = z.object({
-  columns: z.record(z.string(), columnOptions).default({}),
+  columns: z
+    .record(z.string(), columnOptions)
+    .default({})
+    .meta({ title: 'Columns', description: 'Overrides per field. The key is the field name.' }),
 });
 
 export type ColumnOptions = z.infer<typeof columnOptions>;

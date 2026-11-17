@@ -51,7 +51,7 @@ export interface WidgetPlugin<Options = unknown> extends WidgetMeta {
   optionsSchema: z.ZodType<Options>;
   /** A lazy chunk (`lazyWidget`): a dashboard loads only the widget code it shows. */
   component: LazyWidget<Options>;
-  /** Optional, and lazy. Without one, options are edited as JSON (generated editors come later, D6.1). */
+  /** Optional, and lazy. Without one, options are edited in a form generated from `optionsSchema`. */
   optionsEditor?: LazyOptionsEditor<Options>;
   /** Shown while the tile waits to come into view, and while its chunk and data load. */
   skeleton: ReactNode;
